@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Advocacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define color themes for each page */
+        :root {
+            --bg-color-home: #a0d8ef;
+            --header-bg-home: #4a90e2;
+            --text-color-home: #ffffff;
+
+            --bg-color-ocean: #f7a7c3;
+            --header-bg-ocean: #ec4899;
+            --text-color-ocean: #ffffff;
+
+            --bg-color-issue: #ff8a80;
+            --header-bg-issue: #ef5350;
+            --text-color-issue: #ffffff;
+
+            --bg-color-opinion: #ffe082;
+            --header-bg-opinion: #ffca28;
+            --text-color-opinion: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.5s ease;
+        }
+
+        /* The 'Knewave' font is applied to specific headers as needed */
+        .font-knewave {
+            font-family: 'Knewave', cursive;
+        }
+
+        /* Base styles for the main container */
+        .main-container {
+            background-color: var(--bg-color-home);
+            padding: 2rem;
+            border-radius: 2rem;
+            margin: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Header styling */
+        header {
+            background-color: var(--header-bg-home);
+            color: var(--text-color-home);
+            border-radius: 1.5rem;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.5s ease;
+        }
+        
+        /* Navigation link styling */
+        nav a {
+            font-family: 'Knewave', cursive;
+            font-size: 1.75rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            color: inherit;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        nav a.active, nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Page content containers */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        
+        /* Card styling */
+        .card {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 0.5rem;
+        }
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+        .card img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+        .card .label {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 2rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: -1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        
+        /* Decorative elements */
+        .logo-icon {
+            background-color: white;
+            border-radius: 50%;
+            padding: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            font-family: 'Knewave', cursive;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #555;
+            padding: 0.5rem 2rem;
+            border-radius: 1rem;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            letter-spacing: 0.2em;
+        }
+
+        /* Theming classes for dynamic background changes */
+        .theme-home .main-container { background-color: var(--bg-color-home); }
+        .theme-home header { background-color: var(--header-bg-home); }
+        .theme-home nav a { color: var(--text-color-home); }
+
+        .theme-ocean .main-container { background-color: var(--bg-color-ocean); }
+        .theme-ocean header { background-color: var(--header-bg-ocean); }
+        .theme-ocean nav a { color: var(--text-color-ocean); }
+
+        .theme-issue .main-container { background-color: var(--bg-color-issue); }
+        .theme-issue header { background-color: var(--header-bg-issue); }
+        .theme-issue nav a { color: var(--text-color-issue); }
+
+        .theme-opinion .main-container { background-color: var(--bg-color-opinion); }
+        .theme-opinion header { background-color: var(--header-bg-opinion); }
+        .theme-opinion nav a { color: var(--text-color-opinion); }
+
+    </style>
+</head>
+<body class="bg-gray-100 theme-home">
+
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="flex justify-between items-center mb-8">
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4a90e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 7h.01"/><path d="M12 12h.01"/><path d="M12 17h.01"/></svg>
+            </div>
+            <nav class="flex-grow flex justify-center space-x-4 md:space-x-8">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#ocean" class="nav-link">Ocean</a>
+                <a href="#issue" class="nav-link">Issue</a>
+                <a href="#opinion" class="nav-link">Opinion</a>
+                 <a href="#about" class="nav-link">About Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#login" class="nav-link">Login</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="text-center mb-10">
+                    <h1 class="page-title text-3xl md:text-4xl">INTRODUCTION</h1>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
+                    <div class="card md:col-span-2 lg:col-span-1">
+                        <img src="images (3).jpg" alt="Colorful coral reef with a sea turtle">
+                        <span class="label">Majestic</span>
+                    </div>
+                    <div class="card md:col-span-1 lg:col-span-1">
+                        <img src="images.jpg" alt="Sunlight filtering through clear ocean water onto a coral reef">
+                        <span class="label">Serene</span>
+                    </div>
+                     <div class="hidden lg:block lg:col-span-1 flex justify-center items-center">
+                        <div class="w-48 h-48 bg-green-300 rounded-full flex justify-center items-center shadow-lg">
+                           <span class="text-5xl"><img src="istockphoto-1050787688-612x612.jpg"></span>
+                           
+                        </div>
+                    </div>
+                     <div class="hidden md:block md:col-span-1 lg:col-span-1 flex justify-center items-center">
+                       <img src="ad81691c-0054-4484-a099-50b7bf87ad70.jpg" alt="Placeholder for turtle logo" class="w-48 h-48 opacity-70">
+                    </div>
+                    <div class="card md:col-span-2 lg:col-span-2">
+                        <img src="images (1).jpg" alt="Dark, deep ocean waves">
+                        <span class="label">Mystical</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ocean Page -->
+            <section id="ocean" class="page">
+                <div class="text-center mb-10">
+                    <h1 class="page-title text-3xl md:text-4xl">OCEAN CONVERSATION</h1>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <img src="geography.jpg" alt="Oceanography depth chart">
+                        <span class="label">Scientific Study</span>
+                    </div>
+                    <div class="card">
+                        <img src="environmental.jpeg" alt="Fishermen on a boat near a buoy">
+                        <span class="label">Environment Impact</span>
+                    </div>
+                    <div class="card">
+                        <img src="life.jpg" alt="Sea turtle swimming in the ocean">
+                        <span class="label">The Life Of The Water</span>
+                    </div>
+                    <div class="card">
+                        <img src="marine convo.jpg" alt="Marine conservation graphic for protecting coral reefs">
+                        <span class="label">Marine Conservation</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Issue Page -->
+            <section id="issue" class="page">
+                 <div class="text-center mb-10">
+                    <h1 class="page-title text-3xl md:text-4xl">ISSUES</h1>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                     <div class="card lg:col-span-1">
+                        <img src="territory.jpg" alt="Map showing Scarborough Shoal between China and Philippines">
+                        <span class="label">Territorial</span>
+                    </div>
+                     <div class="card lg:col-span-1">
+                        <img src="disputed.jpg" alt="Bottle splashing in water">
+                        <span class="label">Disputed</span>
+                    </div>
+                     <div class="card lg:col-span-1">
+                        <img src="sovereignty.jpg" alt="Graphic showing Philippine and Chinese naval vessels">
+                        <span class="label">Sovereignty</span>
+                    </div>
+                    <div class="card md:col-span-2 lg:col-span-3">
+                        <img src="maritime claims.png" alt="Coast guard member looking out at sea from a ship">
+                        <span class="label">Maritime Claims</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Opinion Page -->
+            <section id="opinion" class="page">
+                <div class="text-center mb-10">
+                    <h1 class="page-title text-3xl md:text-4xl">OPINION</h1>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card">
+                        <img src="sea-turtle-plastic-pollution-1.jpg" alt="Cartoon of two businessmen arguing while fishing">
+                        <span class="label">Be Strategic Of Our Problems</span>
+                    </div>
+                    <div class="card md:col-span-2">
+                        <img src="china&philippines.jpg" alt="Flags of China and Philippines side-by-side">
+                        <span class="label">Peace Between The Two Countries</span>
+                    </div>
+                    <div class="card md:col-span-3">
+                         <img src="actions.jpg" alt="Clownfish in an anemone">
+                         <span class="label">Action</span>
+                    </div>
+                </div>
+            </section>
+             <section id="about" class="page">
+        <div class="text-center mb-10">
+          <h1 class="page-title text-3xl md:text-4xl">ABOUT US</h1>
+        </div>
+        <div class="max-w-3xl mx-auto text-center text-lg leading-relaxed bg-white/70 p-8 rounded-2xl shadow-lg">
+          <p>
+            We are a group of students who are passionate about introducing the ocean and its beauty to everyone. 
+            Through this project, we aim to raise awareness about the importance of ocean conservation and to show 
+            how the sea plays a vital role in sustaining life on Earth. Our mission is to inspire others to appreciate, 
+            protect, and preserve the wonders of the ocean — from the smallest coral to the vast marine ecosystems that surround us.
+          </p>
+        </div>
+      </section>
+       <section id="contact" class="page">
+        <div class="text-center mb-10">
+          <h1 class="page-title text-3xl md:text-4xl">CONTACT US</h1>
+        </div>
+        <div class="max-w-md mx-auto bg-white/70 p-8 rounded-2xl shadow-lg text-center text-lg">
+          <p class="mb-4">📧 Email: <a href="mailto:thisiistheocea@gmail.com" class="text-blue-600 underline">thisiistheocea@gmail.com</a></p>
+          <p>📞 Phone: <span class="font-bold">09499238411</span></p>
+        </div>
+      </section>
+       <section id="login" class="page">
+        <div class="text-center mb-10">
+          <h1 class="page-title text-3xl md:text-4xl">LOGIN / SIGN IN</h1>
+        </div>
+        <div class="max-w-sm mx-auto bg-white/70 p-8 rounded-2xl shadow-lg">
+          <form class="space-y-4">
+            <div>
+              <label class="block text-left font-semibold mb-1">Email</label>
+              <input type="email" class="w-full p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Enter your email" required>
+            </div>
+            <div>
+              <label class="block text-left font-semibold mb-1">Password</label>
+              <input type="password" class="w-full p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="w-full bg-blue-500 text-white font-bold py-2 rounded-lg hover:bg-blue-600 transition">
+              Sign In
+            </button>
+          </form>
+        </div>
+      </section>
+      
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const body = document.body;
+
+            // Function to handle page navigation
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // Show the target page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+
+                // Update active link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Update body theme class
+                body.className = body.className.replace(/theme-\w+/g, '');
+                body.classList.add(`theme-${pageId}`);
+            }
+
+            // Add click event listeners to nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    showPage(pageId);
+                });
+            });
+
+            // Show the initial page based on the URL hash or default to 'home'
+            const initialPage = window.location.hash ? window.location.hash.substring(1) : 'home';
+            showPage(initialPage);
+        });
+    </script>
+</body>
+</html>
+
